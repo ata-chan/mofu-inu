@@ -405,6 +405,17 @@
   body.night-bg .finale-copy .price-note{color:#e8dcc4}
   body.night-bg .finale-copy .price-note a{color:#a8d8c3 !important}
   body.night-bg footer{color:#e8dcc4}
+  /* 夜背景で沈む茶色を明るくする（toyNoteはインライン色が夜用色を上書きしていた） */
+  body.night-bg #toyNote{color:#fff3d9}
+  body.night-bg footer .paws svg:nth-child(2){color:#eda55e}
+  body.night-bg #info .sec-head h2{color:#f6eedd}
+  /* フッターロゴは色を変えず、明るい下地の上に置く */
+  footer .footer-logo{
+    width:min(270px,84%); margin:0 auto 14px;
+    background:rgba(255,253,248,.96);
+    padding:14px 22px; border-radius:18px;
+    box-shadow:0 8px 22px rgba(30,22,48,.28);
+  }
 
   /* ---------- 9匹プロフィールカード（くるっと裏返る） ---------- */
   .breed{perspective:900px}
@@ -1263,7 +1274,7 @@
       <p>たくさん話す日も。なんにも話さない日も。<br />ふたりのそばに、ちいさなぬくもりがあったなら。</p>
       <p style="margin-top:14px">今日も、いっぱい遊んだね。<br />明日は、どこまで行こうか。</p>
       <p class="last" style="margin-top:10px">明日も、もふもふ日和。</p>
-      <p id="toyNote" style="font-size:.9rem;color:var(--ink-soft);font-weight:700;margin-top:16px;min-height:1.6em" aria-live="polite"></p>
+      <p id="toyNote" style="font-size:.95rem;font-weight:700;margin-top:16px;min-height:1.6em" aria-live="polite"></p>
       <div class="cta-row">
         <a class="cta" href="https://uzu-app.com/ja/scenario/26434?openExternalBrowser=1" target="_blank" rel="noopener">
           <svg class="paw" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="44" rx="10" ry="14" transform="rotate(-18 20 44)"/><ellipse cx="40" cy="30" rx="10" ry="15" transform="rotate(-6 40 30)"/><ellipse cx="62" cy="30" rx="10" ry="15" transform="rotate(6 62 30)"/><ellipse cx="82" cy="44" rx="10" ry="14" transform="rotate(18 82 44)"/></svg>
@@ -1283,7 +1294,7 @@
     <svg viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="44" rx="10" ry="14" transform="rotate(-18 20 44)"/><ellipse cx="40" cy="30" rx="10" ry="15" transform="rotate(-6 40 30)"/><ellipse cx="62" cy="30" rx="10" ry="15" transform="rotate(6 62 30)"/><ellipse cx="82" cy="44" rx="10" ry="14" transform="rotate(18 82 44)"/></svg>
     <svg viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="44" rx="10" ry="14" transform="rotate(-18 20 44)"/><ellipse cx="40" cy="30" rx="10" ry="15" transform="rotate(-6 40 30)"/><ellipse cx="62" cy="30" rx="10" ry="15" transform="rotate(6 62 30)"/><ellipse cx="82" cy="44" rx="10" ry="14" transform="rotate(18 82 44)"/></svg>
   </div>
-<img draggable="false" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" style="width:min(230px,70%);margin:0 auto 10px" />
+<img draggable="false" class="footer-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" />
   <p>ふたりで遊ぶ読み合わせ作品<br />おやすみなさい。また明日、しっぽを振って待っています。</p>
   <p>BGM:『今日はきっと楽しい一日！』作曲 のる（OpenTracks）<br />音源の抽出・再利用は禁止です</p>
 </footer>
