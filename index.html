@@ -416,6 +416,18 @@
     padding:14px 22px; border-radius:18px;
     box-shadow:0 8px 22px rgba(30,22,48,.28);
   }
+  /* 作家ページリンクもロゴと同じ明るい下地で夜背景でも読めるようにする */
+  footer .footer-author-link{
+    display:inline-block; margin:4px auto 16px;
+    background:rgba(255,253,248,.96); color:var(--ink);
+    padding:10px 24px; border-radius:999px;
+    border:1.5px solid var(--line);
+    box-shadow:0 8px 22px rgba(30,22,48,.28);
+    font-weight:700; text-decoration:none;
+  }
+  footer .footer-author-link:hover,footer .footer-author-link:focus-visible{
+    color:var(--green); outline:2px solid var(--sky-deep); outline-offset:2px;
+  }
 
   /* ---------- 9匹プロフィールカード（くるっと裏返る） ---------- */
   .breed{perspective:900px}
@@ -1296,6 +1308,7 @@
   </div>
 <img draggable="false" class="footer-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" />
   <p>ふたりで遊ぶ読み合わせ作品<br />おやすみなさい。また明日、しっぽを振って待っています。</p>
+  <p><a class="footer-author-link" href="https://ata-chan.github.io/author/">作家ページへ</a></p>
   <p>BGM:『今日はきっと楽しい一日！』作曲 のる（OpenTracks）<br />音源の抽出・再利用は禁止です</p>
 </footer>
 
