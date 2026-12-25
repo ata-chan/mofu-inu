@@ -2085,7 +2085,9 @@
         var xUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_URL);
         var canFileShare = false;
         try{
-          canFileShare = !!(navigator.share && navigator.canShare &&
+          /* PCの共有シートはXへ直接渡しにくいため、タッチ端末のときだけ使う */
+          var touchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+          canFileShare = !!(touchDevice && navigator.share && navigator.canShare &&
             navigator.canShare({files: [new File(["x"], "mofumofu-inu-share.png", {type: "image/png"})]}));
         }catch(e){ canFileShare = false; }
         if(canFileShare){
