@@ -2097,17 +2097,19 @@
             navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: text + "\n" + SHARE_URL, files: [file]}).catch(function(){});
           });
         } else {
+          /* 画像コピーはクリック直後に開始する（投稿画面を開いた後だと
+             ページが非アクティブになってコピーできないことがある） */
+          if(navigator.clipboard && window.ClipboardItem){
+            var blobPromise = new Promise(function(resolve){ makeShareCard(resolve); });
+            navigator.clipboard.write([new ClipboardItem({"image/png": blobPromise.then(function(b){
+              return b || new Blob([], {type: "image/png"});
+            })})]).then(function(){
+              if(done) done.textContent = "共有カード画像をコピーしました。Xの投稿画面で貼り付け（Ctrl+V）すると画像が添付されます。";
+            }).catch(function(){
+              if(done) done.textContent = "画像のコピーができませんでした。「画像を保存」から保存して添付してください。";
+            });
+          }
           var win = window.open(xUrl, "_blank");
-          makeShareCard(function(blob){
-            if(!blob) return;
-            if(navigator.clipboard && window.ClipboardItem){
-              navigator.clipboard.write([new ClipboardItem({"image/png": blob})]).then(function(){
-                if(done) done.textContent = "共有カード画像をコピーしました。Xの投稿画面で貼り付け（Ctrl+V）すると画像が添付されます。";
-              }).catch(function(){
-                if(done) done.textContent = "画像のコピーができませんでした。「画像を保存」から保存して添付してください。";
-              });
-            }
-          });
           if(!win && done) done.textContent = "投稿画面が開けませんでした。ポップアップを許可して、もう一度押してください。";
         }
       } else if(kind === "native" && navigator.share){
