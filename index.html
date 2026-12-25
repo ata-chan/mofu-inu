@@ -920,6 +920,13 @@
     .reveal{opacity:1; transform:none}
     .float-mark{display:none}
   }
+
+  /* ---------- シェア ---------- */
+  .share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  .share-btn{cursor:pointer;font-family:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:2px solid var(--accent,#e8a15c);background:#fff8ee;color:#6b4a2f;font-size:.95rem}
+  .share-btn:hover,.share-btn:focus-visible{background:#ffefd6}
+  footer .share-btn{background:rgba(255,248,238,.9)}
+  .share-done{font-size:.85rem;color:var(--green,#5a8a5a);font-weight:700;min-height:1.6em;margin:8px 0 0;text-align:center}
 </style>
 </head>
 <body class="entrance-open">
@@ -1112,8 +1119,13 @@
     <p class="pet-note">※ このページのなでなでは、ほんの入り口。本編では、もっとたくさんの仕草に出会えます。</p>
     <div style="text-align:center;margin-top:26px">
       <p style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:1.08rem;margin:0 0 14px">きみは、この子が気になったんだね。<br />あの人なら、どの子を選ぶかな？</p>
-      <button type="button" id="inviteBtn" class="series-link" style="cursor:pointer;font-family:inherit">あの人を誘う文をコピー</button>
-      <p id="inviteDone" style="font-size:.85rem;color:var(--green);font-weight:700;min-height:1.6em;margin:8px 0 0" aria-live="polite"></p>
+      <div class="share-row" role="group" aria-label="このサイトをシェア">
+        <button type="button" class="share-btn" data-share="native">このサイトをシェア</button>
+        <button type="button" class="share-btn" data-share="x">Xでシェア</button>
+        <button type="button" class="share-btn" data-share="copy">リンクをコピー</button>
+        <button type="button" class="share-btn" data-share="image">画像を保存</button>
+      </div>
+      <p class="share-done" data-share-done aria-live="polite"></p>
     </div>
   </section>
 
@@ -1336,6 +1348,13 @@
   </div>
 <img draggable="false" class="footer-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" />
   <p>ふたりで遊ぶ読み合わせ作品<br />おやすみなさい。また明日、しっぽを振って待っています。</p>
+  <div class="share-row" role="group" aria-label="このサイトをシェア">
+    <button type="button" class="share-btn" data-share="native">このサイトをシェア</button>
+    <button type="button" class="share-btn" data-share="x">Xでシェア</button>
+    <button type="button" class="share-btn" data-share="copy">リンクをコピー</button>
+        <button type="button" class="share-btn" data-share="image">画像を保存</button>
+  </div>
+  <p class="share-done" data-share-done aria-live="polite"></p>
   <p><a class="footer-author-link" href="https://ata-chan.github.io/author/">作家ページへ</a></p>
   <p>BGM:『今日はきっと楽しい一日！』作曲 のる（OpenTracks）<br />音源の抽出・再利用は禁止です</p>
 </footer>
@@ -1991,14 +2010,88 @@
     });
   })();
 
-  /* ---------- 誘い文コピー ---------- */
-  document.getElementById("inviteBtn").addEventListener("click", function(){
-    var text = "『もふもふ日和 いぬ』、ふたりで一匹のわんこと過ごす作品だよ。きみなら、どの子を選ぶ？";
-    var done = document.getElementById("inviteDone");
-    function ok(){ done.textContent = "コピーしました。あの人に送ってみてください。"; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(ok).catch(function(){ done.textContent = text; });
-    } else { done.textContent = text; }
+  /* ---------- シェア（お気に入りの子がいたら共有文に入れる） ---------- */
+  var SHARE_URL = "https://ata-chan.github.io/mofu-inu/";
+  function shareText(){
+    if(typeof favoriteIdx !== "undefined" && favoriteIdx >= 0 && breeds[favoriteIdx]){
+      return breeds[favoriteIdx].name + "と過ごしてきたよ🐾 ふたりで一匹をお世話する『もふもふ日和 いぬ』";
+    }
+    return "ふたりで一匹をお世話する『もふもふ日和 いぬ』。きみなら、どの子を選ぶ？🐾";
+  }
+  /* 共有用カード画像（1200×630）をその場で作る。保存できるのはこのカードだけ。 */
+  function makeShareCard(cb){
+    var idx = (typeof favoriteIdx !== "undefined" && favoriteIdx >= 0) ? favoriteIdx : 0;
+    var breed = breeds[idx];
+    var cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
+    var ctx = cv.getContext("2d");
+    var g = ctx.createLinearGradient(0, 0, 0, 630);
+    g.addColorStop(0, "#fdf6ea"); g.addColorStop(1, "#f7e3c8");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#ffffff"; ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.arc(1010, 300, 250, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    function drawText(){
+      ctx.fillStyle = "#6b4a2f"; ctx.textAlign = "left";
+      ctx.font = "700 34px 'Zen Maru Gothic', sans-serif";
+      ctx.fillText("ふたりで一匹をお世話する", 70, 170);
+      ctx.font = "700 76px 'Zen Maru Gothic', sans-serif";
+      ctx.fillText("もふもふ日和", 66, 270);
+      ctx.font = "700 56px 'Zen Maru Gothic', sans-serif";
+      ctx.fillStyle = "#c57a3d";
+      ctx.fillText("いぬ", 70, 350);
+      ctx.fillStyle = "#6b4a2f";
+      ctx.font = "700 36px 'Zen Maru Gothic', sans-serif";
+      ctx.fillText((typeof favoriteIdx !== "undefined" && favoriteIdx >= 0) ? breed.name + "と過ごしてきたよ🐾" : "きみなら、どの子を選ぶ？🐾", 70, 445);
+      ctx.font = "400 28px sans-serif"; ctx.fillStyle = "#8a6a4a";
+      ctx.fillText("ata-chan.github.io/mofu-inu", 70, 545);
+      if(cv.toBlob) cv.toBlob(cb, "image/png"); else cb(null);
+    }
+    var img = new Image();
+    img.onload = function(){
+      var size = 500;
+      ctx.drawImage(img, 720, 90, size, size);
+      drawText();
+    };
+    img.onerror = function(){ drawText(); };
+    img.src = breed.img;
+  }
+  document.querySelectorAll("[data-share]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var kind = btn.getAttribute("data-share");
+      var text = shareText();
+      var done = btn.closest("div").parentElement.querySelector("[data-share-done]");
+      function copied(){ if(done) done.textContent = "コピーしました。あの人に送ってみてください。"; }
+      function copyLink(){
+        var full = text + "\n" + SHARE_URL;
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(full).then(copied).catch(function(){ if(done) done.textContent = full; });
+        } else if(done){ done.textContent = full; }
+      }
+      if(kind === "image"){
+        makeShareCard(function(blob){
+          if(!blob){ if(done) done.textContent = "画像を作れませんでした。"; return; }
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "mofumofu-inu-share.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+          if(done) done.textContent = "画像を保存しました。投稿に添付して使ってください。";
+        });
+      } else if(kind === "x"){
+        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_URL), "_blank", "noopener");
+      } else if(kind === "native" && navigator.share){
+        makeShareCard(function(blob){
+          var payload = {title: "もふもふ日和 いぬ｜特設サイト", text: text, url: SHARE_URL};
+          if(blob){
+            var file = new File([blob], "mofumofu-inu-share.png", {type: "image/png"});
+            if(navigator.canShare && navigator.canShare({files: [file]})) payload.files = [file];
+          }
+          navigator.share(payload).catch(function(){});
+        });
+      } else {
+        copyLink();
+      }
+    });
   });
 
   /* ---------- 朝から夜へ＋肉球の進行（スクロール連動） ---------- */
