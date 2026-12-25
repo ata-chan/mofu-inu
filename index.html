@@ -2097,7 +2097,7 @@
             navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: text + "\n" + SHARE_URL, files: [file]}).catch(function(){});
           });
         } else {
-          var win = window.open(xUrl, "_blank", "noopener");
+          var win = window.open(xUrl, "_blank");
           makeShareCard(function(blob){
             if(!blob) return;
             if(navigator.clipboard && window.ClipboardItem){
