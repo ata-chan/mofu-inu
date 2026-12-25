@@ -2078,7 +2078,28 @@
           if(done) done.textContent = "画像を保存しました。投稿に添付して使ってください。";
         });
       } else if(kind === "x"){
-        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_URL), "_blank", "noopener");
+        /* Xの投稿画面へ画像ファイルを直接添付する仕組みはないため、
+           対応端末では共有シートで画像付きで渡し、PCでは画像をコピーして
+           投稿画面で貼り付け（Ctrl+V／長押し）できるようにする。 */
+        var openX = function(){
+          window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_URL), "_blank", "noopener");
+        };
+        makeShareCard(function(blob){
+          if(!blob){ openX(); return; }
+          var file = new File([blob], "mofumofu-inu-share.png", {type: "image/png"});
+          if(navigator.share && navigator.canShare && navigator.canShare({files: [file]})){
+            navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: text + "\n" + SHARE_URL, files: [file]}).catch(function(){});
+            return;
+          }
+          if(navigator.clipboard && window.ClipboardItem){
+            navigator.clipboard.write([new ClipboardItem({"image/png": blob})]).then(function(){
+              if(done) done.textContent = "共有カード画像をコピーしました。Xの投稿画面で貼り付け（Ctrl+V）すると画像が添付されます。";
+              openX();
+            }).catch(function(){ openX(); });
+          } else {
+            openX();
+          }
+        });
       } else if(kind === "native" && navigator.share){
         makeShareCard(function(blob){
           var payload = {title: "もふもふ日和 いぬ｜特設サイト", text: text, url: SHARE_URL};
