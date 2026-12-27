@@ -711,6 +711,38 @@
   }
   .series-link:hover{background:var(--green); color:#fff}
 
+  /* ---------- 共有（画像つき共有・画像保存・共有文コピー） ---------- */
+  .share-box{
+    max-width:760px; margin:26px auto 0; text-align:center;
+    background:var(--cream); border:1.5px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px clamp(16px,4vw,32px) 18px;
+  }
+  .share-box .share-title{
+    font-family:"Zen Maru Gothic","M PLUS Rounded 1c",sans-serif; font-weight:900;
+    font-size:1.05rem; color:var(--ink); margin:0; line-height:1.6;
+  }
+  .share-box .share-title .share-breed{color:var(--green)}
+  .share-box .share-sub{margin:4px 0 0; font-size:.86rem; color:var(--ink-soft); font-weight:700}
+  .share-btns{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px}
+  .share-btn{
+    flex:1 1 180px; max-width:240px; min-height:50px; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:800; font-size:.95rem; padding:11px 16px;
+    transition:transform .18s ease, background .18s ease, color .18s ease;
+  }
+  .share-btn svg{width:19px; height:19px; flex:none}
+  .share-btn.primary{border:none; background:var(--green); color:#fff; box-shadow:0 8px 20px rgba(53,107,91,.30)}
+  .share-btn.primary:hover{transform:translateY(-2px)}
+  .share-btn.ghost{border:2px solid var(--green); background:#fff; color:var(--green)}
+  .share-btn.ghost:hover{background:var(--green-soft)}
+  .share-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .share-btn[disabled]{opacity:.55; pointer-events:none}
+  .share-status{
+    margin:12px 0 0; min-height:1.7em; font-size:.88rem; font-weight:700;
+    color:var(--green); line-height:1.7; white-space:pre-line; overflow-wrap:anywhere;
+  }
+  footer .share-box{margin:26px auto 22px; color:var(--ink)}
+
   /* ---------- 夜のフィナーレ ---------- */
   .finale{padding:70px 0 0}
   .night{
@@ -1127,6 +1159,16 @@
     </div>
     <div class="breed-grid" id="breedGrid"></div>
     <p class="fav-note" id="favNote" aria-live="polite"></p>
+    <div class="share-box">
+      <p class="share-title">気になる子を、画像つきで見せてみる？<br />いま選んでいるのは <span class="share-breed" data-share-breed>黒柴</span></p>
+      <p class="share-sub">カードを選ぶか♡を押すと、その子の画像で共有できます。</p>
+      <div class="share-btns">
+        <button type="button" class="share-btn primary" data-share-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>画像つきで共有</button>
+        <button type="button" class="share-btn ghost" data-share-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>画像を保存</button>
+        <button type="button" class="share-btn ghost" data-share-action="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>共有文をコピー</button>
+      </div>
+      <p class="share-status" data-share-status aria-live="polite"></p>
+    </div>
     <p class="pet-note">※ このページのなでなでは、ほんの入り口。本編では、もっとたくさんの仕草に出会えます。</p>
     <div style="text-align:center;margin-top:26px">
       <p style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:1.08rem;margin:0 0 14px">きみは、この子が気になったんだね。<br />あの人なら、どの子を選ぶかな？</p>
@@ -1355,6 +1397,16 @@
 <img draggable="false" class="footer-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" />
   <p>ふたりで遊ぶ読み合わせ作品<br />おやすみなさい。また明日、しっぽを振って待っています。</p>
   <p><a class="footer-author-link" href="https://ata-chan.github.io/author/">作家ページへ</a></p>
+  <div class="share-box">
+    <p class="share-title"><span class="share-breed" data-share-breed>黒柴</span> のカードで、誰かを誘ってみる？</p>
+    <p class="share-sub">画像つきで共有したり、カードを保存したりできます。</p>
+    <div class="share-btns">
+      <button type="button" class="share-btn primary" data-share-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>画像つきで共有</button>
+      <button type="button" class="share-btn ghost" data-share-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>画像を保存</button>
+      <button type="button" class="share-btn ghost" data-share-action="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>共有文をコピー</button>
+    </div>
+    <p class="share-status" data-share-status aria-live="polite"></p>
+  </div>
   <p>BGM:『今日はきっと楽しい一日！』作曲 のる（OpenTracks）<br />音源の抽出・再利用は禁止です</p>
 </footer>
 
@@ -1459,6 +1511,13 @@
     } catch(e){ return -1; }
   }
   var favoriteIdx = loadFavorite();
+  /* 共有カードの対象（未選択時は代表の黒柴） */
+  var selectedIdx = favoriteIdx;
+  var shareRefresh = null;
+  function setSelected(i){
+    selectedIdx = i;
+    if(shareRefresh) shareRefresh();
+  }
   var favNote = document.getElementById("favNote");
   var breedCards = [], favBtns = [];
   var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.8-3.6-8-6.9-8-10.4C4 7.5 6.2 5 8.9 5c1.3 0 2.4.6 3.1 1.5C12.7 5.6 13.8 5 15.1 5 17.8 5 20 7.5 20 10.6c0 3.5-3.2 6.8-8 10.4z"/></svg>';
@@ -1479,6 +1538,7 @@
       '<div class="line">「' + b.line + '」</div>' +
       '<div class="hint">タップでくるっと裏返る</div>';
     btn.addEventListener("click", function(ev){
+      setSelected(i);
       spawnMarks(card, ev);
       card.classList.add("flipped");
       btn.setAttribute("aria-expanded","true");
@@ -1591,6 +1651,7 @@
   }
   function setFavorite(i){
     favoriteIdx = i;
+    if(i >= 0) setSelected(i);
     try {
       if(i >= 0) window.localStorage.setItem(FAV_KEY, breeds[i].name);
       else window.localStorage.removeItem(FAV_KEY);
@@ -1649,6 +1710,7 @@
   }
   function openModal(i, opener){
     current = i; lastFocus = opener || document.activeElement;
+    setSelected(i);
     renderModal();
     backdrop.classList.add("open");
     document.body.classList.add("modal-open");
@@ -1661,6 +1723,7 @@
   }
   function step(d){
     current = (current + d + breeds.length) % breeds.length;
+    setSelected(current);
     renderModal();
   }
   document.getElementById("modalFavBtn").addEventListener("click", function(ev){
@@ -2018,6 +2081,312 @@
       navigator.clipboard.writeText(text).then(ok).catch(function(){ done.textContent = text; });
     } else { done.textContent = text; }
   });
+
+  /* ---------- 共有（1200×630カード生成・画像つき共有・保存・共有文コピー） ---------- */
+  (function(){
+    var SHARE_URL = "https://ata-chan.github.io/mofu-inu/";
+    function shareBreed(){ return breeds[selectedIdx >= 0 ? selectedIdx : 0]; }
+    function shareText(b){
+      return "『もふもふ日和 いぬ』で気になったのは「" + b.name + "」🐾\n" +
+        "ふたりで一匹のわんこと過ごす読み合わせ作品だよ。きみなら、どの子を選ぶ？\n" +
+        "#もふひよいぬ\n" + SHARE_URL;
+    }
+    function setStatus(msg){
+      document.querySelectorAll("[data-share-status]").forEach(function(el){ el.textContent = msg; });
+    }
+
+    /* --- カード描画 --- */
+    function rr(ctx, x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function drawPaw(ctx, x, y, size, color, rot, alpha){
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(size / 100, size / 100);
+      ctx.globalAlpha = alpha == null ? 1 : alpha;
+      ctx.fillStyle = color;
+      [[50,66,24,19],[20,44,10,14],[40,30,10,15],[62,30,10,15],[82,44,10,14]].forEach(function(e){
+        ctx.beginPath(); ctx.ellipse(e[0] - 50, e[1] - 50, e[2], e[3], 0, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+    function drawHeart(ctx, x, y, size, color, alpha){
+      ctx.save();
+      ctx.translate(x, y); ctx.scale(size / 24, size / 24);
+      ctx.globalAlpha = alpha == null ? 1 : alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 9);
+      ctx.bezierCurveTo(-4.8, 5.4, -8, 2.1, -8, -1.4);
+      ctx.bezierCurveTo(-8, -4.5, -5.8, -7, -3.1, -7);
+      ctx.bezierCurveTo(-1.8, -7, -0.7, -6.4, 0, -5.5);
+      ctx.bezierCurveTo(0.7, -6.4, 1.8, -7, 3.1, -7);
+      ctx.bezierCurveTo(5.8, -7, 8, -4.5, 8, -1.4);
+      ctx.bezierCurveTo(8, 2.1, 4.8, 5.4, 0, 9);
+      ctx.fill();
+      ctx.restore();
+    }
+    function fitFont(ctx, text, weight, size, family, maxW){
+      var s = size;
+      ctx.font = weight + " " + s + "px " + family;
+      while(ctx.measureText(text).width > maxW && s > 18){
+        s -= 2;
+        ctx.font = weight + " " + s + "px " + family;
+      }
+      return s;
+    }
+    var MARU = '"Zen Maru Gothic","M PLUS Rounded 1c",sans-serif';
+    var ROUND = '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif';
+
+    function drawCard(b, dogImg){
+      var W = 1200, H = 630;
+      var canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext("2d");
+
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#d9ebf2"); bg.addColorStop(0.52, "#f8faf2"); bg.addColorStop(1, "#fdf3e2");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      /* 紙吹雪みたいな丸と肉球 */
+      var dots = [[70,60,9,"#e89aa2"],[180,34,6,"#c47a3d"],[520,52,7,"#a8cddd"],[1090,66,9,"#e89aa2"],
+        [1150,180,6,"#356B5B"],[60,540,7,"#a8cddd"],[470,588,8,"#e89aa2"],[1120,560,7,"#c47a3d"],
+        [640,36,6,"#e9b75c"],[980,592,6,"#a8cddd"],[36,300,6,"#e9b75c"],[1164,380,8,"#e89aa2"]];
+      dots.forEach(function(d){
+        ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = d[3];
+        ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+      drawPaw(ctx, 1128, 96, 54, "#c47a3d", 0.35, 0.28);
+      drawPaw(ctx, 84, 586, 48, "#356B5B", -0.3, 0.22);
+      drawHeart(ctx, 1146, 300, 34, "#e89aa2", 0.5);
+      drawHeart(ctx, 52, 150, 28, "#e89aa2", 0.45);
+
+      /* 白い枠 */
+      rr(ctx, 28, 28, W - 56, H - 56, 38);
+      ctx.fillStyle = "rgba(255,253,248,0.92)"; ctx.fill();
+      ctx.strokeStyle = "#ecdcc4"; ctx.lineWidth = 3; ctx.stroke();
+
+      /* 左：わんこの丸い窓 */
+      var cx = 292, cy = 315, r = 226;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+      var sky = ctx.createLinearGradient(0, cy - r, 0, cy + r);
+      sky.addColorStop(0, "#cfe8f2"); sky.addColorStop(0.62, "#eef6fa"); sky.addColorStop(1, "#dcebe2");
+      ctx.fillStyle = sky; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.save(); ctx.globalAlpha = 0.9; ctx.fillStyle = "#f7d774";
+      ctx.beginPath(); ctx.arc(cx - 128, cy - 128, 34, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = "#ffffff";
+      [[cx + 96, cy - 140, 62, 22],[cx - 150, cy - 52, 48, 17]].forEach(function(c){
+        ctx.beginPath(); ctx.ellipse(c[0], c[1], c[2], c[3], 0, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+      var box = 436;
+      var scale = Math.min(box / dogImg.naturalWidth, box / dogImg.naturalHeight);
+      var dw = dogImg.naturalWidth * scale, dh = dogImg.naturalHeight * scale;
+      ctx.drawImage(dogImg, cx - dw / 2, cy - dh / 2 + 16, dw, dh);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 10; ctx.stroke();
+      ctx.save();
+      ctx.setLineDash([4, 12]); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(cx, cy, r + 13, 0, Math.PI * 2);
+      ctx.strokeStyle = "#c47a3d"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.restore();
+      drawHeart(ctx, cx + 196, cy - 168, 46, "#dd7284", 1);
+
+      /* 右：文字 */
+      var x = 580, maxW = 552;
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+      /* 2人で遊べるバッジ */
+      var badge = "2人で遊べる";
+      ctx.font = "800 30px " + ROUND;
+      var bw = ctx.measureText(badge).width + 74;
+      rr(ctx, x, 62, bw, 52, 26);
+      ctx.fillStyle = "#356B5B"; ctx.fill();
+      drawPaw(ctx, x + 30, 88, 30, "#ffffff", 0, 1);
+      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+      ctx.fillText(badge, x + 54, 90);
+      ctx.textBaseline = "alphabetic";
+
+      /* タイトル */
+      fitFont(ctx, "もふもふ日和 いぬ", "900", 70, MARU, maxW);
+      ctx.fillStyle = "#543723";
+      ctx.fillText("もふもふ日和 ", x, 196);
+      var titleW = ctx.measureText("もふもふ日和 ").width;
+      ctx.fillStyle = "#356B5B";
+      ctx.fillText("いぬ", x + titleW, 196);
+
+      fitFont(ctx, "ふたりで一匹のわんこと過ごす読み合わせ", "700", 30, ROUND, maxW);
+      ctx.fillStyle = "#7a5c44";
+      ctx.fillText("ふたりで一匹のわんこと過ごす読み合わせ", x, 242);
+
+      /* 犬種名入りの吹き出し */
+      var bx = x, by = 272, bw2 = maxW, bh = 148;
+      rr(ctx, bx, by, bw2, bh, 30);
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.strokeStyle = "#ecdcc4"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx + 4, by + 84); ctx.lineTo(bx - 42, by + 126); ctx.lineTo(bx + 4, by + 128);
+      ctx.closePath(); ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx + 4, by + 84); ctx.lineTo(bx - 42, by + 126); ctx.lineTo(bx + 4, by + 128);
+      ctx.strokeStyle = "#ecdcc4"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.stroke();
+
+      ctx.textAlign = "center";
+      fitFont(ctx, b.name, "900", 46, MARU, bw2 - 56);
+      ctx.fillStyle = "#356B5B";
+      ctx.fillText(b.name, bx + bw2 / 2, by + 64);
+      fitFont(ctx, "「" + b.line + "」", "700", 35, ROUND, bw2 - 56);
+      ctx.fillStyle = "#543723";
+      ctx.fillText("「" + b.line + "」", bx + bw2 / 2, by + 116);
+      ctx.textAlign = "left";
+
+      ctx.font = "800 34px " + ROUND;
+      ctx.fillStyle = "#c47a3d";
+      ctx.fillText("#もふひよいぬ", x, 492);
+      drawPaw(ctx, x + ctx.measureText("#もふひよいぬ").width + 34, 480, 34, "#c47a3d", 0.25, 0.85);
+      ctx.font = "700 27px " + ROUND;
+      ctx.fillStyle = "#7a5c44";
+      ctx.fillText("ata-chan.github.io/mofu-inu/", x, 538);
+
+      return canvas;
+    }
+
+    function loadImage(src){
+      return new Promise(function(resolve, reject){
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+    function fontsReady(){
+      if(!document.fonts || !document.fonts.load) return Promise.resolve();
+      var loads = [
+        document.fonts.load('900 70px "Zen Maru Gothic"'),
+        document.fonts.load('800 30px "M PLUS Rounded 1c"'),
+        document.fonts.load('700 30px "M PLUS Rounded 1c"')
+      ];
+      return Promise.race([
+        Promise.all(loads),
+        new Promise(function(resolve){ setTimeout(resolve, 1600); })
+      ]).catch(function(){});
+    }
+
+    /* 選択が変わるたび先に作っておく（共有のタップに間に合わせるため） */
+    var cache = { idx: -2, blob: null, file: null, promise: null };
+    function ensureCard(){
+      var idx = selectedIdx >= 0 ? selectedIdx : 0;
+      var b = breeds[idx];
+      if(cache.idx === idx && cache.blob) return Promise.resolve(cache);
+      if(cache.idx === idx && cache.promise) return cache.promise;
+      cache = { idx: idx, blob: null, file: null, promise: null };
+      var mine = cache;
+      mine.promise = Promise.all([loadImage(b.img), fontsReady()]).then(function(res){
+        var canvas = drawCard(b, res[0]);
+        return new Promise(function(resolve, reject){
+          canvas.toBlob(function(blob){
+            if(!blob){ reject(new Error("card")); return; }
+            mine.blob = blob;
+            try {
+              mine.file = new File([blob], "mofuhiyo-inu-" + b.name + ".png", { type: "image/png" });
+            } catch(e){ mine.file = null; }
+            resolve(mine);
+          }, "image/png");
+        });
+      });
+      mine.promise.catch(function(){ if(cache === mine) cache.promise = null; });
+      return mine.promise;
+    }
+
+    shareRefresh = function(){
+      var b = shareBreed();
+      document.querySelectorAll("[data-share-breed]").forEach(function(el){ el.textContent = b.name; });
+      setTimeout(function(){ ensureCard().catch(function(){}); }, 60);
+    };
+    shareRefresh();
+
+    function copyText(text){
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+        ta.remove();
+        return ok;
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        return navigator.clipboard.writeText(text).then(function(){ return true; })
+          .catch(function(){ return fallback(); });
+      }
+      return Promise.resolve(fallback());
+    }
+
+    document.querySelectorAll("[data-share-action]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var action = btn.getAttribute("data-share-action");
+        var b = shareBreed();
+        var text = shareText(b);
+
+        if(action === "copy"){
+          copyText(text).then(function(ok){
+            setStatus(ok
+              ? "共有文をコピーしたよ。そのまま貼って送ってね。"
+              : "コピーできなかったみたい。下の文を長押しでコピーしてね。\n" + text);
+          });
+          return;
+        }
+
+        btn.disabled = true;
+        ensureCard().then(function(card){
+          if(action === "save"){
+            var url = URL.createObjectURL(card.blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "mofuhiyo-inu-" + b.name + ".png";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+            setStatus("「" + b.name + "」のカード画像を保存したよ。共有文と一緒に貼ってね。");
+            return null;
+          }
+          /* 画像つきで共有 */
+          var canFiles = false;
+          try {
+            canFiles = !!(card.file && navigator.canShare && navigator.canShare({ files: [card.file] }));
+          } catch(e){ canFiles = false; }
+          if(canFiles && navigator.share){
+            return navigator.share({
+              title: "もふもふ日和 いぬ",
+              text: text,
+              files: [card.file]
+            }).then(function(){
+              setStatus("共有ありがとう。「" + b.name + "」のカードを送れたよ。");
+            });
+          }
+          setStatus("この環境では画像つき共有が使えないみたい。「画像を保存」でカードを保存して、「共有文をコピー」の文と一緒に貼ってね。");
+          return null;
+        }).catch(function(err){
+          if(err && err.name === "AbortError"){
+            setStatus("共有をキャンセルしたよ。気が向いたら、またどうぞ。");
+          } else {
+            setStatus("うまくいかなかったみたい。「画像を保存」と「共有文をコピー」を試してみてね。");
+          }
+        }).then(function(){ btn.disabled = false; });
+      });
+    });
+  })();
 
   /* ---------- 朝から夜へ＋肉球の進行（スクロール連動） ---------- */
   (function(){
