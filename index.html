@@ -45,6 +45,24 @@
   }
   a{color:inherit}
   button{font-family:inherit; cursor:pointer; min-height:36px}
+
+  /* ---------- いぬの足跡ポインタ（マウスがある端末だけ） ---------- */
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    html,body{
+      cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20fill%3D%27%23356B5B%27%20stroke%3D%27%23fffdf8%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cellipse%20cx%3D%275.8%27%20cy%3D%2715%27%20rx%3D%272.7%27%20ry%3D%274%27%2F%3E%3Cellipse%20cx%3D%2711.6%27%20cy%3D%279%27%20rx%3D%273.2%27%20ry%3D%274.8%27%2F%3E%3Cellipse%20cx%3D%2720.4%27%20cy%3D%279%27%20rx%3D%273.2%27%20ry%3D%274.8%27%2F%3E%3Cellipse%20cx%3D%2726.2%27%20cy%3D%2715%27%20rx%3D%272.7%27%20ry%3D%274%27%2F%3E%3Cpath%20d%3D%27M16%2015.2%20C17.6%2015.2%2018.7%2016.2%2020.2%2017.4%20C22.6%2019.3%2023.8%2021.9%2023%2024.8%20C22.2%2027.7%2019.3%2028.9%2016%2028%20C12.7%2028.9%209.8%2027.7%209%2024.8%20C8.2%2021.9%209.4%2019.3%2011.8%2017.4%20C13.3%2016.2%2014.4%2015.2%2016%2015.2%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 16 22, auto;
+    }
+    a,button,[role="button"],label,summary,select,
+    input[type="range"],input[type="checkbox"],input[type="radio"]{
+      cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cg%20transform%3D%27translate%281%203%29%20scale%281.12%29%27%3E%3Cg%20fill%3D%27%23356B5B%27%20stroke%3D%27%23fffdf8%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cellipse%20cx%3D%275.8%27%20cy%3D%2715%27%20rx%3D%272.7%27%20ry%3D%274%27%2F%3E%3Cellipse%20cx%3D%2711.6%27%20cy%3D%279%27%20rx%3D%273.2%27%20ry%3D%274.8%27%2F%3E%3Cellipse%20cx%3D%2720.4%27%20cy%3D%279%27%20rx%3D%273.2%27%20ry%3D%274.8%27%2F%3E%3Cellipse%20cx%3D%2726.2%27%20cy%3D%2715%27%20rx%3D%272.7%27%20ry%3D%274%27%2F%3E%3Cpath%20d%3D%27M16%2015.2%20C17.6%2015.2%2018.7%2016.2%2020.2%2017.4%20C22.6%2019.3%2023.8%2021.9%2023%2024.8%20C22.2%2027.7%2019.3%2028.9%2016%2028%20C12.7%2028.9%209.8%2027.7%209%2024.8%20C8.2%2021.9%209.4%2019.3%2011.8%2017.4%20C13.3%2016.2%2014.4%2015.2%2016%2015.2%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cpath%20d%3D%27M33%2014%20C29.5%2010.8%2027.5%208.9%2027.5%206.4%20C27.5%204.3%2029%202.8%2030.8%202.8%20C32%202.8%2032.8%203.5%2033%204.3%20C33.2%203.5%2034%202.8%2035.2%202.8%20C37%202.8%2038.5%204.3%2038.5%206.4%20C38.5%208.9%2036.5%2010.8%2033%2014%20Z%27%20fill%3D%27%23dd7284%27%20stroke%3D%27%23fffdf8%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 19 27, pointer !important;
+    }
+    /* ボールだけは「つかめる」合図を残す */
+    .garden-ball{cursor:grab !important}
+    .garden-ball:active{cursor:grabbing !important}
+    /* 文字を入れる場所は通常のカーソルのまま */
+    input[type="text"],input[type="search"],input[type="email"],input[type="url"],
+    input[type="tel"],input[type="password"],input[type="number"],textarea,
+    [contenteditable="true"]{cursor:text !important}
+  }
   h1,h2,h3{font-family:"Zen Maru Gothic","M PLUS Rounded 1c",sans-serif; line-height:1.45; margin:0}
   .wrap{width:min(1060px,100% - 40px); margin-inline:auto}
   section{scroll-margin-top:66px}
@@ -920,13 +938,6 @@
     .reveal{opacity:1; transform:none}
     .float-mark{display:none}
   }
-
-  /* ---------- シェア ---------- */
-  .share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-  .share-btn{cursor:pointer;font-family:inherit;font-weight:700;border-radius:999px;padding:10px 20px;border:2px solid var(--accent,#e8a15c);background:#fff8ee;color:#6b4a2f;font-size:.95rem}
-  .share-btn:hover,.share-btn:focus-visible{background:#ffefd6}
-  footer .share-btn{background:rgba(255,248,238,.9)}
-  .share-done{font-size:.85rem;color:var(--green,#5a8a5a);font-weight:700;min-height:1.6em;margin:8px 0 0;text-align:center}
 </style>
 </head>
 <body class="entrance-open">
@@ -1119,12 +1130,8 @@
     <p class="pet-note">※ このページのなでなでは、ほんの入り口。本編では、もっとたくさんの仕草に出会えます。</p>
     <div style="text-align:center;margin-top:26px">
       <p style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:1.08rem;margin:0 0 14px">きみは、この子が気になったんだね。<br />あの人なら、どの子を選ぶかな？</p>
-      <div class="share-row" role="group" aria-label="共有する">
-        <button type="button" class="share-btn" data-share="native">画像つきで共有</button>
-        <button type="button" class="share-btn" data-share="image">画像を保存</button>
-        <button type="button" class="share-btn" data-share="copy">共有文をコピー</button>
-      </div>
-      <p class="share-done" data-share-done aria-live="polite"></p>
+      <button type="button" id="inviteBtn" class="series-link" style="cursor:pointer;font-family:inherit">あの人を誘う文をコピー</button>
+      <p id="inviteDone" style="font-size:.85rem;color:var(--green);font-weight:700;min-height:1.6em;margin:8px 0 0" aria-live="polite"></p>
     </div>
   </section>
 
@@ -1347,12 +1354,6 @@
   </div>
 <img draggable="false" class="footer-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTQgMzYiPgo8dGl0bGU+44KC44G144KC44G15pel5ZKMIOOBhOOBrDwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3M2YyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuNiI+CjxnIGlkPSJtIj4KPHBhdGggZD0iTTUgMTFRMTMgMTMgMjEgMTFNNCAxOVExMSAyMSAxOSAxOU0xNSA1QzE0IDExIDEwIDIxIDEyIDI2QzE1IDM0IDMzIDI5IDI2IDE4Ii8+CjxwYXRoIHN0cm9rZT0iI2Q1N2EyNSIgZD0iTTQzIDZRNDggNyA1MSAxME00NyAxNUM1OCAyNCA1MSAzMyA0NCAyN00zOSAyMEwzNSAyNk01NiAxOUw2MCAyNSIvPgo8L2c+Cjx1c2UgaHJlZj0iI20iIHg9IjYyIiB5PSItMSIvPgo8cGF0aCBkPSJNMTI5IDI5VjlRMTI5IDYgMTMyIDZIMTQ2UTE0OSA2IDE0OSA5VjI5TTEzMCAxN0gxNDhNMTMwIDI4SDE0OCIvPgo8cGF0aCBzdHJva2Utd2lkdGg9IjMuOCIgZD0iTTE1OCA4TDE2OSA1TTE1NyAxNEgxNzBNMTY0IDhWMzFNMTYzIDE1TDE1NiAyNE0xNjUgMTZMMTcwIDIxTTE3NCAyN1YxMEgxODRWMjdaTTE3NCAyNkgxODQiLz4KPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjkiIGQ9Ik0yMDYgMTBRMjA1IDI3IDIxMiAyNUwyMTUgMjFNMjIwIDExUTIyNSAxNCAyMjUgMjFNMjMxIDEwUTIzMyAxOSAyMzkgMjRNMjQyIDZDMjQxIDE3IDIzNSAzMCAyMzEgMjVDMjI3IDE4IDIzNyA5IDI0NSAxMkMyNTMgMTUgMjQ5IDMwIDI0MyAyN0MyMzggMjQgMjQ1IDE4IDI1MiAyNiIvPgo8L2c+CjxnIGZpbGw9IiNkNDg1MzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NSAxOCkgcm90YXRlKC0xMikiPjxlbGxpcHNlIGN5PSIzIiByeD0iNC41IiByeT0iMy42Ii8+PGNpcmNsZSBjeD0iLTUiIGN5PSItMS41IiByPSIxLjciLz48Y2lyY2xlIGN4PSItMS44IiBjeT0iLTQuNCIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMiIgY3k9Ii00LjQiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjUiIGN5PSItMS41IiByPSIxLjciLz48L2c+Cjwvc3ZnPg0KDQo=" alt="もふもふ日和 いぬ" />
   <p>ふたりで遊ぶ読み合わせ作品<br />おやすみなさい。また明日、しっぽを振って待っています。</p>
-  <div class="share-row" role="group" aria-label="共有する">
-    <button type="button" class="share-btn" data-share="native">画像つきで共有</button>
-    <button type="button" class="share-btn" data-share="image">画像を保存</button>
-    <button type="button" class="share-btn" data-share="copy">共有文をコピー</button>
-  </div>
-  <p class="share-done" data-share-done aria-live="polite"></p>
   <p><a class="footer-author-link" href="https://ata-chan.github.io/author/">作家ページへ</a></p>
   <p>BGM:『今日はきっと楽しい一日！』作曲 のる（OpenTracks）<br />音源の抽出・再利用は禁止です</p>
 </footer>
@@ -2008,198 +2009,14 @@
     });
   })();
 
-  /* ---------- シェア（お気に入りの子がいたら共有文に入れる） ---------- */
-  var SHARE_URL = "https://ata-chan.github.io/mofu-inu/";
-  function shareText(){
-    if(typeof favoriteIdx !== "undefined" && favoriteIdx >= 0 && breeds[favoriteIdx]){
-      return breeds[favoriteIdx].name + "と過ごしてきたよ🐾 ふたりで一匹をお世話する『もふもふ日和 いぬ』 #もふひよいぬ";
-    }
-    return "ふたりで一匹をお世話する『もふもふ日和 いぬ』。きみなら、どの子を選ぶ？🐾 #もふひよいぬ";
-  }
-  /* 共有用カード画像（1200×630）をその場で作る。保存できるのはこのカードだけ。 */
-  function makeShareCard(cb){
-    var idx = (typeof favoriteIdx !== "undefined" && favoriteIdx >= 0) ? favoriteIdx : 0;
-    var breed = breeds[idx];
-    var cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
-    var ctx = cv.getContext("2d");
-    var FONT = "'Zen Maru Gothic', sans-serif";
-    /* 空と草原の絵本みたいな背景 */
-    var g = ctx.createLinearGradient(0, 0, 0, 630);
-    g.addColorStop(0, "#fff7e6"); g.addColorStop(0.55, "#fdeeda"); g.addColorStop(1, "#f6dcae");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
-    ctx.fillStyle = "#ffe9a8"; ctx.globalAlpha = 0.8;
-    ctx.beginPath(); ctx.arc(1080, 70, 90, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = "#cfe3b8";
-    ctx.beginPath(); ctx.ellipse(180, 680, 560, 170, 0, Math.PI, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#b7d69a";
-    ctx.beginPath(); ctx.ellipse(980, 700, 620, 190, 0, Math.PI, Math.PI * 2); ctx.fill();
-    /* 白い丸い窓（わんこの場所）＋点線の輪 */
-    ctx.fillStyle = "#ffffff"; ctx.globalAlpha = 0.75;
-    ctx.beginPath(); ctx.arc(935, 315, 262, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.strokeStyle = "#d99963"; ctx.lineWidth = 5; ctx.setLineDash([2, 16]); ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(935, 315, 282, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-    function paw(x, y, s, color, rot){
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.fillStyle = color;
-      ctx.beginPath(); ctx.ellipse(0, s * 0.35, s * 0.62, s * 0.5, 0, 0, Math.PI * 2); ctx.fill();
-      [[-0.75, -0.25], [-0.28, -0.55], [0.28, -0.55], [0.75, -0.25]].forEach(function(p){
-        ctx.beginPath(); ctx.ellipse(p[0] * s, p[1] * s, s * 0.24, s * 0.32, p[0] * 0.5, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.restore();
-    }
-    function leaf(x, y, s, color, rot){
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = color;
-      ctx.beginPath(); ctx.moveTo(0, -s);
-      ctx.quadraticCurveTo(s * 0.9, -s * 0.2, 0, s);
-      ctx.quadraticCurveTo(-s * 0.9, -s * 0.2, 0, -s); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(0, -s * 0.8); ctx.lineTo(0, s * 0.8); ctx.stroke();
-      ctx.restore();
-    }
-    function heart(x, y, s, color){
-      ctx.save(); ctx.translate(x, y); ctx.fillStyle = color;
-      ctx.beginPath(); ctx.moveTo(0, s * 0.9);
-      ctx.bezierCurveTo(-s * 1.4, 0, -s * 0.7, -s * 1.1, 0, -s * 0.35);
-      ctx.bezierCurveTo(s * 0.7, -s * 1.1, s * 1.4, 0, 0, s * 0.9); ctx.fill();
-      ctx.restore();
-    }
-    /* ガーランド */
-    var flagColors = ["#f2a65a", "#e88aa5", "#9fbf7a", "#7fb3c8", "#f6cf6b"];
-    ctx.strokeStyle = "#b08968"; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(-20, 26); ctx.quadraticCurveTo(600, 130, 1220, 10); ctx.stroke();
-    for(var i = 0; i < 11; i++){
-      var t = i / 10, fx = -20 + 1240 * t;
-      var fy = (1 - t) * (1 - t) * 26 + 2 * (1 - t) * t * 130 + t * t * 10;
-      ctx.fillStyle = flagColors[i % flagColors.length];
-      ctx.beginPath(); ctx.moveTo(fx - 34, fy); ctx.lineTo(fx + 34, fy); ctx.lineTo(fx, fy + 62); ctx.closePath(); ctx.fill();
-    }
-    paw(90, 540, 30, "rgba(201,122,61,0.5)", -0.4);
-    paw(180, 575, 22, "rgba(201,122,61,0.4)", 0.3);
-    paw(640, 90, 24, "rgba(201,122,61,0.45)", 0.5);
-    leaf(60, 120, 34, "#9fbf7a", -0.7); leaf(640, 540, 30, "#8fb573", 0.8);
-    leaf(1140, 520, 36, "#9fbf7a", 0.6); leaf(700, 150, 24, "#b7d69a", -0.9);
-    heart(655, 300, 20, "#e88aa5"); heart(615, 360, 14, "#f2a65a");
-    function roundRect(x, y, w, h, r, fill){
-      ctx.fillStyle = fill; ctx.beginPath();
-      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill();
-    }
-    function drawText(){
-      ctx.textAlign = "left";
-      /* バッジ */
-      roundRect(66, 118, 300, 52, 26, "#c57a3d");
-      ctx.fillStyle = "#fff8e9"; ctx.font = "700 30px " + FONT;
-      ctx.fillText("🐾 2人で遊べる", 92, 155);
-      ctx.fillStyle = "#6b4a2f";
-      ctx.font = "700 40px " + FONT;
-      ctx.fillText("ふたりで一匹をお世話する", 66, 232);
-      ctx.font = "900 96px " + FONT; ctx.fillStyle = "#79543c";
-      ctx.strokeStyle = "#fff8e9"; ctx.lineWidth = 14; ctx.lineJoin = "round";
-      ctx.strokeText("もふもふ日和", 60, 340);
-      ctx.fillText("もふもふ日和", 60, 340);
-      ctx.font = "900 64px " + FONT; ctx.fillStyle = "#c57a3d";
-      ctx.strokeText("いぬ", 66, 424); ctx.fillText("いぬ", 66, 424);
-      paw(215, 402, 26, "#d99963", 0.2);
-      /* 吹き出し */
-      var msg = (typeof favoriteIdx !== "undefined" && favoriteIdx >= 0)
-        ? breed.name + "と過ごしてきたよ！" : "きみなら、どの子を選ぶ？";
-      ctx.font = "700 38px " + FONT;
-      var w = Math.min(560, ctx.measureText(msg).width + 56);
-      roundRect(62, 452, w, 72, 36, "#ffffff");
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.moveTo(120, 520); ctx.lineTo(160, 520); ctx.lineTo(128, 556); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#6b4a2f";
-      ctx.fillText(msg, 90, 500);
-      ctx.font = "700 27px sans-serif"; ctx.fillStyle = "#8a6a4a";
-      ctx.fillText("ata-chan.github.io/mofu-inu", 66, 592);
-      if(cv.toBlob) cv.toBlob(cb, "image/png"); else cb(null);
-    }
-    var img = new Image();
-    img.onload = function(){
-      ctx.drawImage(img, 685, 65, 500, 500);
-      drawText();
-    };
-    img.onerror = function(){ drawText(); };
-    img.src = breed.img;
-  }
-  document.querySelectorAll("[data-share]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var kind = btn.getAttribute("data-share");
-      var text = shareText();
-      var done = btn.closest("div").parentElement.querySelector("[data-share-done]");
-      function copied(){ if(done) done.textContent = "コピーしました。あの人に送ってみてください。"; }
-      function copyLink(){
-        var full = text + "\n" + SHARE_URL;
-        if(navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(full).then(copied).catch(function(){ if(done) done.textContent = full; });
-        } else if(done){ done.textContent = full; }
-      }
-      if(kind === "image"){
-        makeShareCard(function(blob){
-          if(!blob){ if(done) done.textContent = "画像を作れませんでした。"; return; }
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "mofumofu-inu-share.png";
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-          if(done) done.textContent = "画像を保存しました。投稿に添付して使ってください。";
-        });
-      } else if(kind === "x"){
-        /* Xの投稿画面へ画像ファイルを直接添付する仕組みはないため、
-           対応端末では共有シートで画像付きで渡し、PCでは画像をコピーして
-           投稿画面で貼り付け（Ctrl+V）できるようにする。
-           投稿画面はクリック直後に開く（非同期の後だとポップアップが止まる）。 */
-        var xUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_URL);
-        var canFileShare = false;
-        try{
-          /* スマホでは共有シートで画像ファイルごと渡す。PCの共有シートには
-             Xが出ないため、PCでは投稿画面＋画像コピー（貼り付け）にする */
-          var touchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-          canFileShare = !!(touchDevice && navigator.share && navigator.canShare &&
-            navigator.canShare({files: [new File(["x"], "mofumofu-inu-share.png", {type: "image/png"})]}));
-        }catch(e){ canFileShare = false; }
-        if(canFileShare){
-          makeShareCard(function(blob){
-            if(!blob){ window.open(xUrl, "_blank", "noopener"); return; }
-            var file = new File([blob], "mofumofu-inu-share.png", {type: "image/png"});
-            navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: text + "\n" + SHARE_URL, files: [file]}).catch(function(){});
-          });
-        } else {
-          /* 画像コピーはクリック直後に開始する（投稿画面を開いた後だと
-             ページが非アクティブになってコピーできないことがある） */
-          if(navigator.clipboard && window.ClipboardItem){
-            var blobPromise = new Promise(function(resolve){ makeShareCard(resolve); });
-            navigator.clipboard.write([new ClipboardItem({"image/png": blobPromise.then(function(b){
-              return b || new Blob([], {type: "image/png"});
-            })})]).then(function(){
-              if(done) done.textContent = "共有カード画像をコピーしました。Xの投稿画面で貼り付け（Ctrl+V）すると画像が添付されます。";
-            }).catch(function(){
-              if(done) done.textContent = "画像のコピーができませんでした。「画像を保存」から保存して添付してください。";
-            });
-          }
-          var win = window.open(xUrl, "_blank");
-          if(!win && done) done.textContent = "投稿画面が開けませんでした。ポップアップを許可して、もう一度押してください。";
-        }
-      } else if(kind === "native"){
-        makeShareCard(function(blob){
-          var full = text + "\n" + SHARE_URL;
-          if(blob && navigator.share && navigator.canShare){
-            var file = new File([blob], "mofumofu-inu-share.png", {type: "image/png"});
-            if(navigator.canShare({files: [file]})){
-              navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: full, files: [file]}).catch(function(){});
-              return;
-            }
-          }
-          if(navigator.share){
-            navigator.share({title: "もふもふ日和 いぬ｜特設サイト", text: text, url: SHARE_URL}).catch(function(){});
-          } else {
-            copyLink();
-          }
-        });
-      } else {
-        copyLink();
-      }
-    });
+  /* ---------- 誘い文コピー ---------- */
+  document.getElementById("inviteBtn").addEventListener("click", function(){
+    var text = "『もふもふ日和 いぬ』、ふたりで一匹のわんこと過ごす作品だよ。きみなら、どの子を選ぶ？";
+    var done = document.getElementById("inviteDone");
+    function ok(){ done.textContent = "コピーしました。あの人に送ってみてください。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ done.textContent = text; });
+    } else { done.textContent = text; }
   });
 
   /* ---------- 朝から夜へ＋肉球の進行（スクロール連動） ---------- */
@@ -11105,7 +10922,7 @@
   }
   function saveSoundPref(sound){
     try {
-      window.localStorage.setItem(SOUND_PREF_KEY, JSON.stringify({enabled: !!sound, volume: BGM_VOL}));
+      window.localStorage.setItem(SOUND_PREF_KEY, JSON.stringify({sound: !!sound, volume: BGM_VOL}));
     } catch(e){ /* 保存できない環境ではそのまま進む */ }
   }
   var bgmOn = false, bgmCtx = null, bgmGain = null;
